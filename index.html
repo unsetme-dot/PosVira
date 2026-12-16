@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Vira Phone Shop POS</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="ទំព័រដើម">
+        <span class="brand-mark">V</span>
+        <span><strong>Vira Phone Shop</strong><small>PHONE SHOP POS</small></span>
+      </a>
+      <div class="shop-switch"><span class="shop-icon">⌂</span><span><b>សាខាភ្នំពេញ</b><small>ហាងលក់ទូរស័ព្ទ</small></span><span class="chevron">⌄</span></div>
+      <div class="nav-caption">ម៉ឺនុយចម្បង</div>
+      <nav class="main-nav" id="main-nav">
+        <button class="nav-item active" data-view="dashboard"><span class="nav-icon">▦</span>ផ្ទាំងគ្រប់គ្រង / Dashboard</button>
+        <button class="nav-item" data-view="sales"><span class="nav-icon">▣</span>លក់ទំនិញ POS / Checkout <span class="nav-shortcut">F2</span></button>
+        <button class="nav-item" data-view="inventory"><span class="nav-icon">▤</span>ស្តុក និង IMEI / Inventory <span class="nav-badge" id="nav-low-stock">0</span></button>
+        <button class="nav-item" data-view="installments"><span class="nav-icon">◷</span>បង់រំលស់ / Installments <span class="nav-badge amber" id="nav-due">0</span></button>
+        <button class="nav-item" data-view="credit"><span class="nav-icon">＄</span>លក់ជំពាក់ / Credit</button>
+        <button class="nav-item" data-view="finance"><span class="nav-icon">↔</span>ចំណូល-ចំណាយ / Finance</button>
+        <button class="nav-item" data-view="invoices"><span class="nav-icon">▧</span>វិក្កយបត្រ / Invoices</button>
+        <button class="nav-item" data-view="customers"><span class="nav-icon">♙</span>អតិថិជន-ធានា / Customers</button>
+        <button class="nav-item" data-view="reports"><span class="nav-icon">▥</span>របាយការណ៍ / Reports</button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙</span>ការកំណត់-អ្នកប្រើ / Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><span class="help-bubble">?</span><b>ត្រូវការជំនួយ?</b><small>មើលការណែនាំប្រើប្រាស់</small><button onclick="showToast('មុខងារជំនួយនឹងមានក្នុងពេលឆាប់ៗនេះ')">មើលការណែនាំ <span>→</span></button></div>
+        <button class="user-profile" id="profile-button"><span class="avatar" id="profile-avatar">S</span><span class="profile-copy"><b id="profile-name">សុភា</b><small id="profile-role">អ្នកគ្រប់គ្រង</small></span><span class="profile-menu">•••</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="បើកម៉ឺនុយ">☰</button>
+        <div class="breadcrumbs">ទំព័រដើម <span>/</span> <b id="breadcrumb-current">ផ្ទាំងគ្រប់គ្រង</b></div>
+        <div class="topbar-actions">
+          <div class="date-chip"><span>◷</span><span id="current-date"></span></div>
+          <button class="btn btn-sm" id="language-toggle" title="Language mode">ខ្មែរ / English</button>
+          <button class="icon-button" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button>
+          <button class="icon-button notification-button" aria-label="ការជូនដំណឹង" onclick="navigate('inventory')">♧<i id="notification-dot"></i></button>
+          <div class="top-avatar">S</div>
+        </div>
+      </header>
+      <div id="view-root" class="view-root"></div>
+      <footer class="app-footer"><span>© <span id="current-year"></span> Vira Phone Shop POS</span><span id="storage-status">Local browser storage — cloud sync not connected</span></footer>
+    </main>
+  </div>
+  <div id="modal-root"></div>
+  <div id="toast-root" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
